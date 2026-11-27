@@ -16,13 +16,33 @@ int main()
 	Mesh mesh = GenMeshCube(1.0f, 1.0f, 1.0f);
 	Material material = LoadMaterialDefault();
 
-	DisableCursor();
+	int scene = 0;
+	//DisableCursor();
 	while (!WindowShouldClose())
 	{
-		UpdateCamera(&camera, CAMERA_FREE);
+		//UpdateCamera(&camera, CAMERA_FREE);
+
+		if (IsKeyPressed(KEY_TAB))
+			++scene %= 10;
 
 		Color color = BLANK;
 		Matrix matrix = MatrixIdentity();
+
+		if (scene == 0)
+		{
+			color = RED;
+			matrix = MatrixTranslate(3.0f, 0.0f, 0.0f);
+		}
+		if (scene == 1)
+		{
+			color = GREEN;
+			matrix = MatrixTranslate(0.0f, 3.0f, 0.0f);
+		}
+		if (scene == 2)
+		{
+			color = BLUE;
+			matrix = MatrixTranslate(0.0f, 0.0f, 3.0f);
+		}
 
 		BeginDrawing();
 		BeginMode3D(camera);
