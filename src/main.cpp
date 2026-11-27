@@ -22,8 +22,13 @@ int main()
 	{
 		UpdateCamera(&camera, CAMERA_FREE);
 
-		if (IsKeyPressed(KEY_TAB))
+		if (IsKeyPressed(KEY_TWO))
 			++scene %= 10;
+		if (IsKeyPressed(KEY_ONE))
+		{
+			scene += 10;
+			--scene %= 10;
+		}
 
 		Color color = BLANK;
 		Matrix matrix = MatrixIdentity();
@@ -57,6 +62,28 @@ int main()
 		{
 			color = BLUE;
 			matrix = MatrixRotateZ(100.0f * DEG2RAD * GetTime());
+		}
+		if (scene == 6)
+		{
+			color = VIOLET;
+			matrix = MatrixRotateY(100.0f * DEG2RAD * GetTime()) * MatrixTranslate(0.0f, 0.0f, 3.0f);
+		}
+		if (scene == 7)
+		{
+			color = PURPLE;
+			matrix = MatrixTranslate(0.0f, 0.0f, 3.0f) * MatrixRotateY(100.0f * DEG2RAD * GetTime());
+		}
+		if (scene == 8)
+		{
+			float s = (sinf(GetTime()) * 0.5f + 0.5f) * 5.0f;
+			color = BEIGE;
+			matrix = MatrixScale(s, s, s) * MatrixRotateY(100.0f * DEG2RAD * GetTime()) * MatrixTranslate(0.0f, 0.0f, 3.0f);
+		}
+		if (scene == 9)
+		{
+			float s = (sinf(GetTime()) * 0.5f + 0.5f) * 5.0f;
+			color = LIGHTGRAY;
+			matrix = MatrixTranslate(0.0f, 0.0f, 3.0f) * MatrixRotateY(100.0f * DEG2RAD * GetTime()) * MatrixScale(s, s, s);
 		}
 
 		BeginDrawing();
