@@ -13,10 +13,16 @@ int main()
 	camera.fovy = 90.0f;
 	camera.projection = CAMERA_PERSPECTIVE;
 
+	Mesh mesh = GenMeshCube(1.0f, 1.0f, 1.0f);
+	Material material = LoadMaterialDefault();
+
 	DisableCursor();
 	while (!WindowShouldClose())
 	{
 		UpdateCamera(&camera, CAMERA_FREE);
+
+		Color color = BLANK;
+		Matrix matrix = MatrixIdentity();
 
 		BeginDrawing();
 		BeginMode3D(camera);
@@ -25,7 +31,8 @@ int main()
 			DrawLine3D(Vector3Zeros, Vector3UnitX * 10.0f, RED);
 			DrawLine3D(Vector3Zeros, Vector3UnitY * 10.0f, GREEN);
 			DrawLine3D(Vector3Zeros, Vector3UnitZ * 10.0f, BLUE);
-			DrawCube(Vector3Zeros, 1.0f, 1.0f, 1.0f, BLUE);
+			material.maps[MATERIAL_MAP_DIFFUSE].color = color;
+			DrawMesh(mesh, material, matrix);
 
 		EndMode3D();
 		EndDrawing();
