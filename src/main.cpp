@@ -17,10 +17,10 @@ int main()
 	Material material = LoadMaterialDefault();
 
 	int scene = 0;
-	//DisableCursor();
+	DisableCursor();
 	while (!WindowShouldClose())
 	{
-		//UpdateCamera(&camera, CAMERA_FREE);
+		UpdateCamera(&camera, CAMERA_FREE);
 
 		if (IsKeyPressed(KEY_TAB))
 			++scene %= 10;
@@ -42,6 +42,21 @@ int main()
 		{
 			color = BLUE;
 			matrix = MatrixTranslate(0.0f, 0.0f, 3.0f);
+		}
+		if (scene == 3)
+		{
+			color = RED;
+			matrix = MatrixRotateX(100.0f * DEG2RAD * GetTime());
+		}
+		if (scene == 4)
+		{
+			color = GREEN;
+			matrix = MatrixRotateY(100.0f * DEG2RAD * GetTime());
+		}
+		if (scene == 5)
+		{
+			color = BLUE;
+			matrix = MatrixRotateZ(100.0f * DEG2RAD * GetTime());
 		}
 
 		BeginDrawing();
