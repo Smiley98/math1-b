@@ -6,14 +6,28 @@ int main()
 {
 	InitWindow(768, 768, "Math");
 
+	Camera camera;
+	camera.position = { 4.0f, 6.0f, 8.0f };
+	camera.target = Vector3Zeros;
+	camera.up = Vector3UnitY;
+	camera.fovy = 90.0f;
+	camera.projection = CAMERA_PERSPECTIVE;
 
+	DisableCursor();
 	while (!WindowShouldClose())
 	{
+		UpdateCamera(&camera, CAMERA_FREE);
+
 		BeginDrawing();
+		BeginMode3D(camera);
+			ClearBackground(WHITE);
+			DrawGrid(10, 10);
+			DrawLine3D(Vector3Zeros, Vector3UnitX * 10.0f, RED);
+			DrawLine3D(Vector3Zeros, Vector3UnitY * 10.0f, GREEN);
+			DrawLine3D(Vector3Zeros, Vector3UnitZ * 10.0f, BLUE);
+			DrawCube(Vector3Zeros, 1.0f, 1.0f, 1.0f, BLUE);
 
-			ClearBackground(BLACK);
-			DrawCircleV(GetMousePosition(), 20.0f, RED);
-
+		EndMode3D();
 		EndDrawing();
 	}
 
